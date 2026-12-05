@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evie Cushing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: a personal website for a physics and astrophysics student, calm and precise
+   IDEA a planetary observation plate: night sky, a tilted ice giant, instrument traces
+   PICTURE Uranus on its side with rings, a heating-rate profile and a transit light curve below
+   COLOUR deep night #0b1230 in both themes, Uranus cyan #8fe3e6, coral accent #ff7a6b, white ink
+   TYPE Sora for display, Inter for text
+   LAYOUT laptop: name and summary over the starfield with the planet large at right; phone: name, planet, links */
+:root{color-scheme:dark;--bg:#0b1230;--bg2:#111a40;--panel:#16204d;--ink:#eef3ff;--soft:#b4bfdf;--line:#2a3670;--cy:#8fe3e6;--co:#ff7a6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--cy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--co);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sample{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+nav b{font-family:Sora,sans-serif;font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0;display:inline-block}
+nav a:hover{color:var(--cy)}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Evie Cushing</b>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#exoplanets">Exoplanets</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 40%,#1b2a6b 0%,var(--bg) 60%);overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;min-height:min(78svh,680px)}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{font-size:clamp(40px,6vw,72px);margin-bottom:18px}
+.hero .lede{font-size:18px;color:var(--soft);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--cy);color:#0b1230}
+.btn.s{border:1px solid var(--cy);color:var(--cy)}
+.planet{width:100%;height:auto;max-height:560px}
+.orbit{transform-origin:300px 300px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.planet{max-height:340px}}
+</style>
+<header class="hero band">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <h1>Evie Cushing</h1>
+      <p class="lede">MSci Physics with Astrophysics at the University of Bristol. Modelling planetary atmospheres, finding exoplanets in TESS data, and writing code that scales to supercomputers.</p>
+      <div class="cta">
+        <a class="btn p" href="#research">View research</a>
+        <a class="btn s" href="https://github.com/eviecushing">GitHub</a>
+        <a class="btn s" href="https://www.linkedin.com/in/evie-cushing-093154368/">LinkedIn</a>
+      </div>
+    </div>
+    <svg class="planet" viewBox="0 0 600 600" role="img" aria-label="Illustration of Uranus tilted on its side with its ring system">
+      <defs>
+        <radialGradient id="u" cx="38%" cy="34%" r="70%">
+          <stop offset="0" stop-color="#d8fbfb"/><stop offset=".45" stop-color="#8fe3e6"/><stop offset="1" stop-color="#2b7d93"/>
+        </radialGradient>
+        <radialGradient id="glow" r="50%"><stop offset=".6" stop-color="#8fe3e6" stop-opacity=".25"/><stop offset="1" stop-color="#8fe3e6" stop-opacity="0"/></radialGradient>
+        <clipPath id="disc"><circle cx="300" cy="300" r="150"/></clipPath>
+        <clipPath id="front"><rect x="0" y="300" width="600" height="300" transform="rotate(8 300 300)"/></clipPath>
+      </defs>
+      <circle cx="300" cy="300" r="230" fill="url(#glow)"/>
+      <g class="orbit"><circle cx="300" cy="300" r="268" fill="none" stroke="#2a3670" stroke-dasharray="2 8"/><circle cx="568" cy="300" r="7" fill="#d6dcef"/></g>
+      <g transform="rotate(8 300 300)" fill="none" stroke="#c9f2f3">
+        <ellipse cx="300" cy="300" rx="60" ry="230" stroke-opacity=".35" stroke-width="2"/>
+        <ellipse cx="300" cy="300" rx="70" ry="250" stroke-opacity=".6" stroke-width="3"/>
+      </g>
+      <circle cx="300" cy="300" r="150" fill="url(#u)"/>
+      <g clip-path="url(#disc)" opacity=".18" fill="#ffffff">
+        <rect x="140" y="232" width="320" height="10" transform="rotate(8 300 300)"/>
+        <rect x="140" y="352" width="320" height="6" transform="rotate(8 300 300)"/>
+      </g>
+      <circle cx="300" cy="300" r="150" fill="none" stroke="#0b1230" stroke-opacity=".35" stroke-width="30" clip-path="url(#disc)" transform="translate(18 14)"/>
+      <g transform="rotate(8 300 300)" fill="none" stroke="#c9f2f3" clip-path="url(#front)">
+        <path d="M240 300 A60 230 0 0 0 360 300" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M230 300 A70 250 0 0 0 370 300" stroke-opacity=".7" stroke-width="3"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.res{background:var(--bg2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.steps i{width:28px;height:28px;border-radius:50%;background:var(--co);color:#0b1230;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--soft)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="research" class="band res">
+  <div class="wrap grid2">
+    <div>
+      <h2>Modelling the atmosphere of Uranus</h2>
+      <p>Research internship at the University of Bristol, adapting Met Office climate code built for Earth into a computational model of the Uranian atmosphere.</p>
+      <p>The work involved creating Uranus spectral files for the SOCRATES radiation scheme and comparing heating rates computed from high- and low-resolution spectral data, then running the LFRic Atmosphere model remotely on the Met Office supercomputer.</p>
+      <ol class="steps">
+        <li><i>1</i><span>High- and low-resolution heating rates disagreed at one atmospheric level.</span></li>
+        <li><i>2</i><span>Removed gases from the calculation one at a time to isolate the source, which turned out to be ethane.</span></li>
+        <li><i>3</i><span>Resolved the discrepancy by modifying the spectral bin widths, bringing the two profiles into agreement.</span></li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>Linux</li><li>SOCRATES</li><li>LFRic Atmosphere</li><li>GitHub</li><li>Large datasets</li></ul>
+      <div class="cta" style="margin-top:20px">
+        <a class="btn p" href="https://github.com/dennissergeev/socrates/tree/spectral_files_uranus/examples/uranus">View the Uranus spectral files</a>
+      </div>
+      <p class="sample" style="margin-top:10px">Code in the <code>examples/uranus</code> folder of the SOCRATES repository, <code>spectral_files_uranus</code> branch.</p>
+    </div>
+    <figure class="card" style="margin:0">
+      <div class="fig" style="min-height:340px"><svg id="heat" role="img" aria-label="Schematic heating-rate profiles versus pressure, before and after the ethane fix"></svg></div>
+      <figcaption>Schematic only, not model output: a low-resolution profile departing from the high-resolution reference at one level, and agreeing after the bin-width change.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="exoplanets" class="band">
+  <div class="wrap grid2">
+    <figure class="card" style="margin:0">
+      <div class="fig" style="min-height:300px"><svg id="lc" role="img" aria-label="Schematic transit light curve showing a dip in brightness"></svg></div>
+      <figcaption>Schematic transit light curve: the dip in flux as a planet crosses its star.</figcaption>
+    </figure>
+    <div>
+      <h2>Searching for exoplanets with TESS</h2>
+      <p>Member of a University of Bristol research society team analysing data from NASA's Transiting Exoplanet Survey Satellite. Light curves were processed with <b>lightkurve</b> and transit models fitted with <b>juliet</b>.</p>
+      <p>The team met weekly and split into two sub-teams; when a member dropped out, their share of the work was absorbed to keep the project on schedule.</p>
+      <ul class="tags"><li>lightkurve</li><li>juliet</li><li>Time-series analysis</li><li>Teamwork</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{background:var(--bg2)}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flow li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.flow b{color:var(--cy);font-weight:600}
+.status{display:inline-block;font-size:13px;color:#0b1230;background:var(--co);border-radius:999px;padding:2px 10px;margin-bottom:12px;font-weight:600}
+@media(max-width:480px){.flow li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="projects" class="band proj">
+  <div class="wrap grid2">
+    <div>
+      <span class="status">In development</span>
+      <h2>Student fashion search engine</h2>
+      <p>A website that searches budget clothing across many shops in one place, built for students: costumes for socials, sports kit, formal dresses and everyday uni outfits, all under £35 with student discounts shown.</p>
+      <p>The site is produced by a Python static site generator that ingests retailer product feeds, cleans inconsistent data (mapping shop colour names such as "Crimson" and "Scarlet" onto one colour, classifying categories, enforcing a price cap) and writes hundreds of search-optimised pages with structured data, a sitemap and in-browser search.</p>
+      <ul class="tags"><li>Python</li><li>Data cleaning</li><li>HTML/CSS/JavaScript</li><li>SEO</li><li>Static site generation</li></ul>
+    </div>
+    <ol class="flow" aria-label="How the generator works">
+      <li><b>Ingest</b><span>Read retailer product feeds (CSV) with configurable column mapping.</span></li>
+      <li><b>Clean</b><span>Normalise colours, categories and prices; reject and report unusable rows.</span></li>
+      <li><b>Generate</b><span>Build one page per useful search, such as red formal dresses under £20.</span></li>
+      <li><b>Publish</b><span>Output a static site with sitemap, structured data and client-side search.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.edu{background:var(--bg)}
+.tl{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tl .card h3{color:var(--cy)}
+.tl .when{font-size:14px;color:var(--soft);margin-bottom:10px;display:block}
+.tl ul{margin:8px 0 0;padding-left:18px}
+</style>
+<section id="education" class="band edu">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="tl">
+      <article class="card">
+        <h3>University of Bristol</h3>
+        <span class="when">MSci Physics with Astrophysics · 2024 to 2028</span>
+        <p>First-Class average in Years 1 and 2.</p>
+        <p style="margin-bottom:0">Final-year units:</p>
+        <ul>
+          <li>General Relativity and Cosmology</li>
+          <li>Forming Planets and Feeding Black Holes</li>
+          <li>Data Intensive Physics</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Current year</h3>
+        <span class="when">Year 3 · 2026 to 2027</span>
+        <ul>
+          <li>Advanced Computational Physics and Machine Learning</li>
+          <li>Galaxies and Active Galactic Nuclei</li>
+          <li>Core Physics III: Atoms and Matter</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Highcliffe School and Sixth Form</h3>
+        <span class="when">A-levels · 2024</span>
+        <p style="margin:0">Mathematics, Physics, Further Mathematics and Biology.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.sk h3{font-size:17px}
+.sk ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;color:var(--soft)}
+</style>
+<section id="skills" class="band">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="sk">
+      <div class="card"><h3>Programming</h3><ul><li>Python (NumPy, scientific stack)</li><li>SQL</li><li>Data structures and algorithms</li></ul></div>
+      <div class="card"><h3>Scientific computing</h3><ul><li>SOCRATES radiative transfer</li><li>LFRic Atmosphere on HPC</li><li>lightkurve and juliet</li></ul></div>
+      <div class="card"><h3>Tools</h3><ul><li>Linux command line</li><li>Git and GitHub collaboration</li><li>Large dataset handling</li></ul></div>
+      <div class="card"><h3>Outside the lab</h3><ul><li>Guitar</li><li>Tennis</li><li>Science writing</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wr{background:var(--bg)}
+#skills,.contact{background:var(--bg2)}
+.article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center}
+.clock{aspect-ratio:1;width:100%;max-width:220px}
+@media(max-width:600px){.article{grid-template-columns:minmax(0,1fr)}.clock{max-width:160px}}
+</style>
+<section id="writing" class="band wr">
+  <div class="wrap">
+    <h2>Writing</h2>
+    <div class="article card">
+      <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="86" fill="none" stroke="#2a3670" stroke-width="14"/>
+        <circle cx="100" cy="100" r="86" fill="none" stroke="#ff7a6b" stroke-width="14" stroke-dasharray="369 541" transform="rotate(-90 100 100)" stroke-linecap="round"/>
+        <text x="100" y="108" text-anchor="middle" fill="#eef3ff" font-family="Sora" font-size="34" font-weight="700">41</text>
+        <text x="100" y="132" text-anchor="middle" fill="#b4bfdf" font-family="Inter" font-size="14">minutes</text>
+      </svg>
+      <div>
+        <h3>The loneliest 41 minutes for mankind</h3>
+        <p>An article for Epigram, the University of Bristol student newspaper.</p>
+        <a class="btn s" href="https://epigram.org.uk/the-loneliest-41-minutes-for-mankind/">Read on Epigram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:0}
+dt{color:var(--soft)}
+dd{margin:0;overflow-wrap:anywhere}
+.blank{color:var(--co)}
+@media(max-width:720px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p>Open to summer 2027 internships in quantitative, technology and research roles.</p>
+    </div>
+    <div class="card">
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:lv24520@bristol.ac.uk">lv24520@bristol.ac.uk</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/eviecushing">github.com/eviecushing</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/evie-cushing-093154368/">linkedin.com/in/evie-cushing-093154368</a></dd>
+        <dt>Based in</dt><dd>Bristol, UK</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Evie Cushing</span><a href="#top" onclick="scrollTo(0,0);return false">Back to top</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+/* starfield with a seeded generator */
+const st=document.getElementById('stars');
+const drawStars=()=>{const W=st.clientWidth,H=st.clientHeight;let s=7,r=()=>(s=s*16807%2147483647)/2147483647;let h='';for(let i=0;i<Math.round(W*H/5000);i++){h+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*H).toFixed(1)}" r="${(r()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`}st.innerHTML=h};
+const roS=new ResizeObserver(drawStars);roS.observe(st);
+
+/* schematic heating-rate profiles */
+const hs=document.getElementById('heat');
+const drawHeat=()=>{
+  const W=hs.clientWidth,H=hs.clientHeight,m={l:52,r:16,t:16,b:44},w=W-m.l-m.r,h=H-m.t-m.b;
+  const N=60,ref=[],bad=[],fix=[];
+  for(let i=0;i<=N;i++){const y=i/N;const v=.25+.55*Math.exp(-((y-.35)**2)/.04)+.15*y;ref.push([v,y]);bad.push([v+.32*Math.exp(-((y-.6)**2)/.0015),y]);fix.push([v+.015*Math.sin(i),y])}
+  const X=v=>m.l+v/1.2*w,Y=y=>m.t+y*h;
+  const path=a=>'M'+a.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L');
+  const sm=W<420;
+  hs.innerHTML=`
+  <line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${m.t+h}" stroke="#2a3670"/>
+  <line x1="${m.l}" y1="${m.t+h}" x2="${m.l+w}" y2="${m.t+h}" stroke="#2a3670"/>
+  <text x="${m.l+w/2}" y="${H-10}" text-anchor="middle" fill="#b4bfdf" font-size="13">Heating rate →</text>
+  <text transform="translate(18 ${m.t+h/2}) rotate(-90)" text-anchor="middle" fill="#b4bfdf" font-size="13">Pressure (increasing ↓)</text>
+  <path d="${path(ref)}" fill="none" stroke="#8fe3e6" stroke-width="3"/>
+  <path d="${path(bad)}" fill="none" stroke="#ff7a6b" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="${X(bad[36][0])}" cy="${Y(.6)}" r="6" fill="none" stroke="#ff7a6b" stroke-width="2"/>
+  <text x="${X(bad[36][0])+12}" y="${Y(.6)+4}" fill="#ff7a6b" font-size="13" paint-order="stroke" stroke="#16204d" stroke-width="4">${sm?'ethane':'ethane discrepancy'}</text>
+  <g font-size="13" fill="#eef3ff"><line x1="${m.l+w-118}" x2="${m.l+w-96}" y1="${m.t+10}" y2="${m.t+10}" stroke="#8fe3e6" stroke-width="3"/><text x="${m.l+w-90}" y="${m.t+14}">High-res</text>
+  <line x1="${m.l+w-118}" x2="${m.l+w-96}" y1="${m.t+30}" y2="${m.t+30}" stroke="#ff7a6b" stroke-width="2" stroke-dasharray="5 4"/><text x="${m.l+w-90}" y="${m.t+34}">Low-res</text></g>`;
+};
+const roH=new ResizeObserver(drawHeat);roH.observe(hs);
+
+/* schematic transit light curve */
+const lc=document.getElementById('lc');
+const drawLc=()=>{
+  const W=lc.clientWidth,H=lc.clientHeight,m={l:44,r:16,t:20,b:40},w=W-m.l-m.r,h=H-m.t-m.b;
+  let s=3,r=()=>(s=s*16807%2147483647)/2147483647,dots='';
+  const f=x=>{const d=Math.abs(x-.5);return d<.08?1-.012:d<.12?1-.012*(.12-d)/.04:1};
+  const n=Math.min(220,Math.round(w/2.5));
+  for(let i=0;i<n;i++){const x=i/(n-1),y=f(x)+(r()-.5)*.0035;dots+=`<circle cx="${(m.l+x*w).toFixed(1)}" cy="${(m.t+(1.004-y)/.02*h).toFixed(1)}" r="1.8" fill="#b4bfdf" opacity=".75"/>`}
+  let p='';for(let i=0;i<=200;i++){const x=i/200;p+=(i?'L':'M')+(m.l+x*w).toFixed(1)+' '+(m.t+(1.004-f(x))/.02*h).toFixed(1)}
+  lc.innerHTML=`<line x1="${m.l}" y1="${m.t+h}" x2="${m.l+w}" y2="${m.t+h}" stroke="#2a3670"/>
+  <text x="${m.l+w/2}" y="${H-10}" text-anchor="middle" fill="#b4bfdf" font-size="13">Time →</text>
+  <text transform="translate(16 ${m.t+h/2}) rotate(-90)" text-anchor="middle" fill="#b4bfdf" font-size="13">Flux</text>
+  ${dots}<path d="${p}" fill="none" stroke="#ff7a6b" stroke-width="2.5"/>
+  <text x="${m.l+w/2}" y="${m.t+(1.004-.988)/.02*h+24}" text-anchor="middle" fill="#ff7a6b" font-size="13" paint-order="stroke" stroke="#16204d" stroke-width="4">transit</text>`;
+};
+const roL=new ResizeObserver(drawLc);roL.observe(lc);
+}
+</script>
+</body>
+</html>
